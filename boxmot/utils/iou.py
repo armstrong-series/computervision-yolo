@@ -1,5 +1,3 @@
-# Mikel Broström 🔥 Yolo Tracking 🧾 AGPL-3.0 license
-
 import numpy as np
 
 
@@ -31,8 +29,7 @@ def giou_batch(bboxes1, bboxes2) -> np.ndarray:
     :param bbox_g: groundtruth of bbox(N,4)(x1,y1,x2,y2)
     :return:
     """
-    # for details should go to https://arxiv.org/pdf/1902.09630.pdf
-    # ensure predict's bbox form
+
     bboxes2 = np.expand_dims(bboxes2, 0)
     bboxes1 = np.expand_dims(bboxes1, 1)
 
@@ -68,12 +65,10 @@ def diou_batch(bboxes1, bboxes2) -> np.ndarray:
     :param bbox_g: groundtruth of bbox(N,4)(x1,y1,x2,y2)
     :return:
     """
-    # for details should go to https://arxiv.org/pdf/1902.09630.pdf
-    # ensure predict's bbox form
+
     bboxes2 = np.expand_dims(bboxes2, 0)
     bboxes1 = np.expand_dims(bboxes1, 1)
 
-    # calculate the intersection box
     xx1 = np.maximum(bboxes1[..., 0], bboxes2[..., 0])
     yy1 = np.maximum(bboxes1[..., 1], bboxes2[..., 1])
     xx2 = np.minimum(bboxes1[..., 2], bboxes2[..., 2])
@@ -111,12 +106,11 @@ def ciou_batch(bboxes1, bboxes2) -> np.ndarray:
     :param bbox_g: groundtruth of bbox(N,4)(x1,y1,x2,y2)
     :return:
     """
-    # for details should go to https://arxiv.org/pdf/1902.09630.pdf
-    # ensure predict's bbox form
+
     bboxes2 = np.expand_dims(bboxes2, 0)
     bboxes1 = np.expand_dims(bboxes1, 1)
 
-    # calculate the intersection box
+
     xx1 = np.maximum(bboxes1[..., 0], bboxes2[..., 0])
     yy1 = np.maximum(bboxes1[..., 1], bboxes2[..., 1])
     xx2 = np.minimum(bboxes1[..., 2], bboxes2[..., 2])
@@ -168,13 +162,13 @@ def centroid_batch(bboxes1, bboxes2, w, h) -> np.ndarray:
     `normalize_scale` is a tuple (width, height) to normalize the distance.
     """
 
-    # Calculate centroids
+
     centroids1 = np.stack(((bboxes1[..., 0] + bboxes1[..., 2]) / 2,
                            (bboxes1[..., 1] + bboxes1[..., 3]) / 2), axis=-1)
     centroids2 = np.stack(((bboxes2[..., 0] + bboxes2[..., 2]) / 2,
                            (bboxes2[..., 1] + bboxes2[..., 3]) / 2), axis=-1)
 
-    # Expand dimensions for broadcasting
+
     centroids1 = np.expand_dims(centroids1, 1)
     centroids2 = np.expand_dims(centroids2, 0)
 

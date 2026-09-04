@@ -1,4 +1,3 @@
-# Mikel Broström 🔥 Yolo Tracking 🧾 AGPL-3.0 license
 
 import subprocess
 from importlib.metadata import PackageNotFoundError, version
@@ -16,9 +15,8 @@ class TestRequirements():
 
     def check_packages(self, requirements, cmds=''):
         """Test that each required package is available."""
-        # Ref: https://stackoverflow.com/a/45474387/
 
-        s = ''  # missing packages
+        s = ''  
         for r in requirements:
             requirement = Requirement(str(r))
             package_name = requirement.name
